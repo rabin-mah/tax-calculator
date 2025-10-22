@@ -5,6 +5,7 @@ function calculateTax() {
   const cit = parseFloat(document.getElementById('cit').value) || 0;
   const ssf = parseFloat(document.getElementById('ssf').value) || 0;
   const insurance = parseFloat(document.getElementById('insurance').value) || 0;
+  const misc = parseFloat(document.getElementById('misc').value) || 0;
 
   // === Step 1: Basic Exemption (FY 2082/83) ===
   const exemption = married ? 600000 : 500000;
@@ -12,7 +13,7 @@ function calculateTax() {
   // === Step 2: Deductions ===
   const insuranceDeduction = Math.min(insurance, 40000); // Max Rs. 40,000
   const retirementDeduction = Math.min(providentFund + cit + ssf, 500000); // Max Rs. 500,000
-  const totalDeduction = insuranceDeduction + retirementDeduction;
+  const totalDeduction = insuranceDeduction + retirementDeduction + misc;
 
   // === Step 3: Taxable Income ===
   const taxableIncome = Math.max(0, grossIncome - exemption - totalDeduction);
@@ -20,20 +21,20 @@ function calculateTax() {
   // === Step 4: Progressive Tax Slabs (FY 2082/83) ===
   const slabs = married
     ? [
-        { upto: 600000, rate: 0.01 }, // 1%
-        { upto: 800000, rate: 0.10 }, // 10%
-        { upto: 1100000, rate: 0.20 }, // 20%
-        { upto: 2000000, rate: 0.30 }, // 30%
-        { upto: 5000000, rate: 0.36 }, // 36%
-        { upto: Infinity, rate: 0.39 }, // 39%
+        { upto: 600000, rate: 0.01 },
+        { upto: 800000, rate: 0.10 },
+        { upto: 1100000, rate: 0.20 },
+        { upto: 2000000, rate: 0.30 },
+        { upto: 5000000, rate: 0.36 },
+        { upto: Infinity, rate: 0.39 },
       ]
     : [
-        { upto: 500000, rate: 0.01 }, // 1%
-        { upto: 700000, rate: 0.10 }, // 10%
-        { upto: 1000000, rate: 0.20 }, // 20%
-        { upto: 2000000, rate: 0.30 }, // 30%
-        { upto: 5000000, rate: 0.36 }, // 36%
-        { upto: Infinity, rate: 0.39 }, // 39%
+        { upto: 500000, rate: 0.01 },
+        { upto: 700000, rate: 0.10 },
+        { upto: 1000000, rate: 0.20 },
+        { upto: 2000000, rate: 0.30 },
+        { upto: 5000000, rate: 0.36 },
+        { upto: Infinity, rate: 0.39 },
       ];
 
   // === Step 5: Calculate Tax ===
@@ -61,6 +62,7 @@ function calculateTax() {
     Exemption: Rs ${exemption.toLocaleString()}<br>
     PF + CIT + SSF Deduction: Rs ${retirementDeduction.toLocaleString()}<br>
     Insurance Deduction: Rs ${insuranceDeduction.toLocaleString()}<br>
+    Miscellaneous Deduction: Rs ${misc.toLocaleString()}<br>
     <strong>Total Deduction:</strong> Rs ${totalDeduction.toLocaleString()}<br>
     <hr>
     Taxable Income: Rs ${taxableIncome.toLocaleString()}<br>
