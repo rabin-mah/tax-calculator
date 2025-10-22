@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nepal Income Tax Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="calculator">
+    <h2>🇳🇵 Nepal Tax Calculator</h2>
+    <label for="income">Annual Gross Income (Rs):</label>
+    <input type="number" id="income" placeholder="e.g. 1200000">
+
+    <label for="married">Marital Status:</label>
+    <select id="married">
+      <option value="false">Single</option>
+      <option value="true">Married</option>
+    </select>
+
+    <label for="pf">Provident Fund (Annual Rs):</label>
+    <input type="number" id="pf" placeholder="e.g. 80000">
+
+    <label for="cit">CIT Contribution (Annual Rs):</label>
+    <input type="number" id="cit" placeholder="e.g. 40000">
+
+    <label for="ssf">SSF Contribution (Annual Rs):</label>
+    <input type="number" id="ssf" placeholder="e.g. 0">
+
+    <label for="insurance">Insurance Premium (Annual Rs):</label>
+    <input type="number" id="insurance" placeholder="e.g. 25000">
+
+    <button onclick="calculateTax()">Calculate Tax</button>
+
+    <div id="result" class="result" style="display:none;"></div>
+  </div>
+</body>
+</html>
